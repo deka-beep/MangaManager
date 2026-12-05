@@ -33,9 +33,10 @@ void Application::afficherMenu() const {
 }
 
 void Application::sousMenuRecherche() {
-    cout << "\n--- Sous-menu Recherche ---\n";
+    cout << "\n--- Sous-menu Recherche & Filtrage ---\n";
     cout << "1. Rechercher par titre\n";
     cout << "2. Rechercher par ID\n";
+    cout << "3. Filtrer par score minimum\n";
     cout << "0. Retour\n";
     int choix = lireEntier("Votre choix : ");
 
@@ -47,9 +48,19 @@ void Application::sousMenuRecherche() {
     } else if (choix == 2) {
         int id = lireEntier("Entrez l'ID : ");
         biblio.consulterDetails(id);
+    } else if (choix == 3) {
+        double scoreMin;
+        cout << "Score minimum (ex: 8.5) : ";
+        if (cin >> scoreMin) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            biblio.filtrerParScoreMin(scoreMin);
+        } else {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Score invalide.\n";
+        }
     }
 }
-
 void Application::sousMenuTri() {
     cout << "\n--- Sous-menu Tri ---\n";
     cout << "1. Trier par ID\n";
