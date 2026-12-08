@@ -1,6 +1,28 @@
 {
   "data": [
-    {"mal_id": 2, "title": "Berserk", "chapters": null, "score": 9.47},
+    {
+      "mal_id": 2,
+      "title": "Berserk",
+      "original_title": "ベルセルク",
+      "alternative_titles": ["Berserk: The Prototype"],
+      "chapters": null,
+      "score": 9.47,
+      "author": "Kentaro Miura",
+      "date": "1989-08-25",
+      "status": "Publishing",
+      "synopsis": "Guts, un guerrier solitaire marque du sceau du sacrifice, lutte pour survivre dans un monde medieval sombre.",
+      "genres": ["Dark Fantasy", "Action", "Drame"],
+      "media": {
+        "cover": "assets/images/berserk.jpg",
+        "trailer": "assets/videos/berserk.mp4",
+        "audio": "assets/audio/berserk.mp3"
+      },
+      "characters": [
+        {"name": "Guts", "role": "Protagoniste"},
+        {"name": "Griffith", "role": "Antagoniste"},
+        {"name": "Casca", "role": "Protagoniste"}
+      ]
+    },
     {"mal_id": 1706, "title": "JoJo Part 7: Steel Ball Run", "chapters": 96, "score": 9.32},
     {"mal_id": 656, "title": "Vagabond", "chapters": 327, "score": 9.26},
     {"mal_id": 13, "title": "One Piece", "chapters": null, "score": 9.22},

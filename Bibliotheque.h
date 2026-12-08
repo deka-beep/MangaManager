@@ -25,6 +25,8 @@ class Bibliotheque{
     void afficherTop5();
     void consulterDetails(int id) const;
     void filtrerParScoreMin(double scoreMin) const;
+    void ouvrirCouverture(int id) const;
+    void ouvrirBandeAnnonce(int id) const;
 
 
 };

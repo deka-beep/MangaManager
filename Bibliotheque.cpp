@@ -10,6 +10,8 @@
 #include <sstream>
 #include <algorithm>
 #include "nlohmann/json.hpp"
+#include <filesystem>
+#include <cstdlib>
 
 using json = nlohmann::json;
 using namespace std;
@@ -282,4 +284,60 @@ void Bibliotheque::afficheTous() {
     for (size_t i = 0; i < liste.size(); i++) {
         liste[i].afficherInformations();
     }
+}
+
+// --- 5. Gestion Multimedia : Images et Videos (Etape 7) ---
+static void ouvrirFichierMediaSecurise(const string& cheminRelatif, const string& typeMedia) {
+    if (cheminRelatif.empty()) {
+        cout << "[Repli] Aucun chemin " << typeMedia << " renseigne pour ce manga.\n";
+        return;
+    }
+
+    namespace fs = std::filesystem;
+    if (!fs::exists(cheminRelatif) || !fs::is_regular_file(cheminRelatif)) {
+        cout << "[Repli] Fichier " << typeMedia << " introuvable : " << cheminRelatif << "\n";
+        return;
+    }
+
+    // Securite : refuser tout caractere de commande shell dans le chemin JSON
+    const string interdits = "&|;`$><\"";
+    if (cheminRelatif.find_first_of(interdits) != string::npos) {
+        cout << "[Securite] Chemin media invalide refuse.\n";
+        return;
+    }
+
+    cout << "Ouverture de " << typeMedia << " (" << cheminRelatif << ") dans le lecteur externe...\n";
+
+#ifdef _WIN32
+    string commande = "start \"\" \"" + cheminRelatif + "\"";
+    system(commande.c_str());
+#elif __APPLE__
+    string commande = "open \"" + cheminRelatif + "\"";
+    system(commande.c_str());
+#else
+    string commande = "xdg-open \"" + cheminRelatif + "\"";
+    system(commande.c_str());
+#endif
+}
+
+void Bibliotheque::ouvrirCouverture(int id) const {
+    auto it = find_if(liste.begin(), liste.end(), [id](const Manga& m) {
+        return m.getId() == id;
+    });
+    if (it == liste.end()) {
+        cout << "Aucun manga trouve avec l'ID " << id << ".\n";
+        return;
+    }
+    ouvrirFichierMediaSecurise(it->getMedia().cover, "la couverture");
+}
+
+void Bibliotheque::ouvrirBandeAnnonce(int id) const {
+    auto it = find_if(liste.begin(), liste.end(), [id](const Manga& m) {
+        return m.getId() == id;
+    });
+    if (it == liste.end()) {
+        cout << "Aucun manga trouve avec l'ID " << id << ".\n";
+        return;
+    }
+    ouvrirFichierMediaSecurise(it->getMedia().trailer, "la bande-annonce");
 }

@@ -158,8 +158,24 @@ void Application::traiterChoix(int choix) {
         case 5: {
             int id = lireEntier("Entrez l'ID du manga : ");
             biblio.consulterDetails(id);
+
+            int actionMedia;
+            do {
+                cout << "\n--- Actions Multimedia ---\n";
+                cout << "1. Afficher la couverture (image)\n";
+                cout << "2. Lire la bande-annonce (video)\n";
+                cout << "0. Retour au menu principal\n";
+                actionMedia = lireEntier("Votre choix : ");
+
+                if (actionMedia == 1) {
+                    biblio.ouvrirCouverture(id);
+                } else if (actionMedia == 2) {
+                    biblio.ouvrirBandeAnnonce(id);
+                }
+            } while (actionMedia != 0);
             break;
         }
+        
         case 6: sousMenuGestion(); break;
         case 9: sousMenuParametres(); break;
         case 0: cout << "Au revoir !\n"; break;
