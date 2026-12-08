@@ -1,27 +1,59 @@
 #ifndef MANGA_H
 #define MANGA_H
 
-#include <iostream>
 #include <string>
-using namespace std;
+#include <vector>
+
+struct Media {
+    std::string cover = "";
+    std::string trailer = "";
+    std::string audio = "";
+};
+
+struct Personnage {
+    std::string nom = "";
+    std::string role = "";
+};
 
 class Manga {
-    private:
-        int id;
-        string titre;
-        int chapitres;
-        double score;
-    public :
-        Manga();
-        Manga(int id, string titre, int chapitres, double score);
-        int getId() const;
-        string getTitre() const;
-        int getChapitres() const;
-        double getScore() const;
-        void afficherInformations() const;
+private:
+    int id;
+    std::string titre;
+    std::string titreOriginal;
+    std::vector<std::string> titresAlternatifs;
+    int chapitres;
+    double score;
+    std::string auteur;
+    std::string datePublication;
+    std::string statut;
+    std::string synopsis;
+    std::vector<std::string> genres;
+    Media media;
+    std::vector<Personnage> personnages;
 
-        void afficher() const;
+public:
+    Manga();
+    Manga(int id, std::string titre, int chapitres, double score,
+          std::string titreOriginal = "",
+          std::vector<std::string> titresAlternatifs = {},
+          std::string auteur = "Inconnu",
+          std::string datePublication = "Inconnue",
+          std::string statut = "Inconnu",
+          std::string synopsis = "Aucun synopsis disponible.",
+          std::vector<std::string> genres = {},
+          Media media = Media(),
+          std::vector<Personnage> personnages = {});
 
-            
+    int getId() const;
+    std::string getTitre() const;
+    int getChapitres() const;
+    double getScore() const;
+    std::string getStatut() const;
+    std::vector<std::string> getGenres() const;
+    Media getMedia() const;
+
+    void afficherInformations() const;
+    void afficherFicheComplete() const;
 };
+
 #endif

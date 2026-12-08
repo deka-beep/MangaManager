@@ -68,8 +68,75 @@ void Bibliotheque::chargerJSON(string nomFichier) {
                 }
             }
 
-            liste.push_back(Manga(id, titre, chapitres, score));
-        }
+            string titreOriginal = "";
+            if (item.contains("title_japanese") && item["title_japanese"].is_string()) {
+                titreOriginal = item["title_japanese"].get<string>();
+            } else if (item.contains("original_title") && item["original_title"].is_string()) {
+                titreOriginal = item["original_title"].get<string>();
+            }
+
+            vector<string> titresAlt;
+            if (item.contains("alternative_titles") && item["alternative_titles"].is_array()) {
+                for (const auto& t : item["alternative_titles"]) {
+                    if (t.is_string()) titresAlt.push_back(t.get<string>());
+                }
+            }
+
+            string auteur = "Inconnu";
+            if (item.contains("author") && item["author"].is_string() && !item["author"].get<string>().empty()) {
+                auteur = item["author"].get<string>();
+            }
+
+            string datePub = "Inconnue";
+            if (item.contains("date") && item["date"].is_string() && !item["date"].get<string>().empty()) {
+                datePub = item["date"].get<string>();
+            }
+
+            string statut = "Inconnu";
+            if (item.contains("status") && item["status"].is_string() && !item["status"].get<string>().empty()) {
+                statut = item["status"].get<string>();
+            }
+
+            string synopsis = "Aucun synopsis disponible.";
+            if (item.contains("synopsis") && item["synopsis"].is_string() && !item["synopsis"].get<string>().empty()) {
+                synopsis = item["synopsis"].get<string>();
+            }
+
+            vector<string> genres;
+            if (item.contains("genres") && item["genres"].is_array()) {
+                for (const auto& g : item["genres"]) {
+                    if (g.is_string()) genres.push_back(g.get<string>());
+                    else if (g.is_object() && g.contains("name") && g["name"].is_string()) {
+                        genres.push_back(g["name"].get<string>());
+                    }
+                }
+            }
+
+            // Objet imbrique "media"
+            Media media;
+            if (item.contains("media") && item["media"].is_object()) {
+                const auto& mObj = item["media"];
+                if (mObj.contains("cover") && mObj["cover"].is_string()) media.cover = mObj["cover"].get<string>();
+                if (mObj.contains("trailer") && mObj["trailer"].is_string()) media.trailer = mObj["trailer"].get<string>();
+                if (mObj.contains("audio") && mObj["audio"].is_string()) media.audio = mObj["audio"].get<string>();
+            }
+
+            // Tableau d'objets "characters"
+            vector<Personnage> persos;
+            if (item.contains("characters") && item["characters"].is_array()) {
+                for (const auto& c : item["characters"]) {
+                    if (c.is_object()) {
+                        Personnage p;
+                        p.nom = (c.contains("name") && c["name"].is_string()) ? c["name"].get<string>() : "Inconnu";
+                        p.role = (c.contains("role") && c["role"].is_string()) ? c["role"].get<string>() : "Secondaire";
+                        persos.push_back(p);
+                    }
+                }
+            }
+
+            liste.push_back(Manga(id, titre, chapitres, score, titreOriginal, titresAlt,
+                                  auteur, datePub, statut, synopsis, genres, media, persos));
+            }   
 
         cout << "Chargement JSON termine : " << liste.size() << " mangas charges";
         if (ignores > 0) cout << " (" << ignores << " ignores)";
@@ -190,11 +257,8 @@ void Bibliotheque::consulterDetails(int id) const {
     });
 
     if (it != liste.end()) {
-        cout << "\n--- DETAILS DU MANGA ---\n";
-        cout << "ID        : " << it->getId() << endl;
-        cout << "Titre     : " << it->getTitre() << endl;
-        cout << "Chapitres : " << (it->getChapitres() == 0 ? "Inconnu" : to_string(it->getChapitres())) << endl;
-        cout << "Score     : " << it->getScore() << endl;
+        
+        it->afficherFicheComplete();   
     } else {
         cout << "Aucun manga trouve avec l'ID " << id << ".\n";
     }
