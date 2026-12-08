@@ -27,6 +27,7 @@ class Bibliotheque{
     void filtrerParScoreMin(double scoreMin) const;
     void ouvrirCouverture(int id) const;
     void ouvrirBandeAnnonce(int id) const;
+    const Manga* trouverMangaParId(int id) const;
 
 
 };

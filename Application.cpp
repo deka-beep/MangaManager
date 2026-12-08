@@ -149,6 +149,46 @@ void Application::sousMenuParametres() {
     }
 }
 
+void Application::sousMenuAudio(int idManga) {
+    const Manga* m = biblio.trouverMangaParId(idManga);
+    string cheminAudio = m ? m->getMedia().audio : "";
+    int volPisteDefaut = m ? m->getMedia().audioVolume : 70;
+    bool pisteActive = m ? m->getMedia().audioEnabled : true;
+
+    int choixAudio;
+    do {
+        cout << "\n--- Controle Audio (Etape 8) ---\n";
+        audio.afficherEtat();
+        cout << "1. Lecture (Play)\n";
+        cout << "2. Pause\n";
+        cout << "3. Reprise (Resume)\n";
+        cout << "4. Arret (Stop)\n";
+        cout << "5. Regler le volume de la piste (0-100)\n";
+        cout << "6. Regler le volume global (0-100)\n";
+        cout << "7. Activer / Desactiver le son global\n";
+        cout << "0. Retour\n";
+        choixAudio = lireEntier("Votre choix : ");
+
+        if (choixAudio == 1) {
+            audio.jouer(cheminAudio, volPisteDefaut, pisteActive);
+        } else if (choixAudio == 2) {
+            audio.pause();
+        } else if (choixAudio == 3) {
+            audio.reprendre();
+        } else if (choixAudio == 4) {
+            audio.arreter();
+        } else if (choixAudio == 5) {
+            int vol = lireEntier("Nouveau volume de la piste (0-100) : ");
+            audio.setVolumePiste(vol);
+        } else if (choixAudio == 6) {
+            int vol = lireEntier("Nouveau volume global (0-100) : ");
+            audio.setVolumeGlobal(vol);
+        } else if (choixAudio == 7) {
+            audio.setActif(!audio.estActif());
+        }
+    } while (choixAudio != 0);
+}
+
 void Application::traiterChoix(int choix) {
     switch (choix) {
         case 1: biblio.afficheTous(); break;
@@ -164,6 +204,7 @@ void Application::traiterChoix(int choix) {
                 cout << "\n--- Actions Multimedia ---\n";
                 cout << "1. Afficher la couverture (image)\n";
                 cout << "2. Lire la bande-annonce (video)\n";
+                cout << "3. Gerer et ecouter l'audio (Etape 8)\n";
                 cout << "0. Retour au menu principal\n";
                 actionMedia = lireEntier("Votre choix : ");
 
@@ -171,6 +212,8 @@ void Application::traiterChoix(int choix) {
                     biblio.ouvrirCouverture(id);
                 } else if (actionMedia == 2) {
                     biblio.ouvrirBandeAnnonce(id);
+                } else if (actionMedia == 3) {
+                    sousMenuAudio(id);
                 }
             } while (actionMedia != 0);
             break;

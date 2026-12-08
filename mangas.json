@@ -15,7 +15,11 @@
       "media": {
         "cover": "assets/images/berserk.jpg",
         "trailer": "assets/videos/berserk.mp4",
-        "audio": "assets/audio/berserk.mp3"
+        "audio": {
+          "file": "assets/audio/berserk.wav",
+          "enabled": true,
+          "volume": 70
+        }
       },
       "characters": [
         {"name": "Guts", "role": "Protagoniste"},

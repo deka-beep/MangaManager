@@ -8,8 +8,9 @@ struct Media {
     std::string cover = "";
     std::string trailer = "";
     std::string audio = "";
+    bool audioEnabled = true;
+    int audioVolume = 70;
 };
-
 struct Personnage {
     std::string nom = "";
     std::string role = "";

@@ -2,11 +2,16 @@
 #define APPLICATION_H
 
 #include "Bibliotheque.h"
+#include "AudioService.h"
 #include <string>
+
 
 class Application {
 private:
+    
     Bibliotheque biblio;
+    AudioService audio;
+    void sousMenuAudio(int idManga);
     std::string fichierActuel = "mangas.json";
 
     int lireEntier(const std::string& message);

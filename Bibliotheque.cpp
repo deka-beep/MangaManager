@@ -120,7 +120,19 @@ void Bibliotheque::chargerJSON(string nomFichier) {
                 const auto& mObj = item["media"];
                 if (mObj.contains("cover") && mObj["cover"].is_string()) media.cover = mObj["cover"].get<string>();
                 if (mObj.contains("trailer") && mObj["trailer"].is_string()) media.trailer = mObj["trailer"].get<string>();
-                if (mObj.contains("audio") && mObj["audio"].is_string()) media.audio = mObj["audio"].get<string>();
+                if (mObj.contains("audio")) {
+                    if (mObj["audio"].is_string()) {
+                        media.audio = mObj["audio"].get<string>();
+                    } else if (mObj["audio"].is_object()) {
+                        const auto& aObj = mObj["audio"];
+                        if (aObj.contains("file") && aObj["file"].is_string())
+                            media.audio = aObj["file"].get<string>();
+                        if (aObj.contains("enabled") && aObj["enabled"].is_boolean())
+                            media.audioEnabled = aObj["enabled"].get<bool>();
+                        if (aObj.contains("volume") && aObj["volume"].is_number_integer())
+                            media.audioVolume = max(0, min(100, aObj["volume"].get<int>()));
+                    }
+                }
             }
 
             // Tableau d'objets "characters"
@@ -340,4 +352,13 @@ void Bibliotheque::ouvrirBandeAnnonce(int id) const {
         return;
     }
     ouvrirFichierMediaSecurise(it->getMedia().trailer, "la bande-annonce");
+}
+const Manga* Bibliotheque::trouverMangaParId(int id) const {
+    auto it = find_if(liste.begin(), liste.end(), [id](const Manga& m) {
+        return m.getId() == id;
+    });
+    if (it != liste.end()) {
+        return &(*it);
+    }
+    return nullptr;
 }
