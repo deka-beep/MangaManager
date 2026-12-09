@@ -22,6 +22,8 @@ private:
     void sousMenuTri();
     void sousMenuGestion();
     void sousMenuParametres();
+    bool modePleinEcran = false;
+    void basculerPleinEcranConsole();
 
 public:
     void executer();

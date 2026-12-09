@@ -1,21 +1,80 @@
 #include "Application.h"
 #include <iostream>
 #include <limits>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <conio.h>
+#endif
 
 using namespace std;
 
 int Application::lireEntier(const string& message) {
+#ifdef _WIN32
+    while (true) {
+        cout << message << flush;
+        string ligne;
+        while (true) {
+            int ch = _getch();
+            if (ch == 0 || ch == 224) { // Touche speciale (ex: F11)
+                int ext = _getch();
+                if (ext == 133) { // Code clavier de F11
+                    cout << "\n";
+                    basculerPleinEcranConsole();
+                    cout << message << flush;
+                }
+            } else if (ch == 27) { // Touche Echap (Esc)
+                cout << "\n";
+                if (modePleinEcran) {
+                    basculerPleinEcranConsole();
+                } else {
+                    cout << "[Raccourci Echap] Deja en mode fenetre (retour / annulation).\n";
+                }
+                cout << message << flush;
+            } else if ((ch == 'q' || ch == 'Q') && ligne.empty()) {
+                cout << "Q\nVoulez-vous vraiment quitter ? (o/n) : ";
+                char rep = _getch();
+                cout << rep << "\n";
+                if (rep == 'o' || rep == 'O') {
+                    return 0; // Retourne 0 pour quitter proprement
+                }
+                cout << message << flush;
+            } else if (ch == '\r' || ch == '\n') {
+                cout << "\n";
+                break;
+            } else if (ch == '\b') { // Retour arriere (Backspace)
+                if (!ligne.empty()) {
+                    ligne.pop_back();
+                    cout << "\b \b" << flush;
+                }
+            } else if (ch >= 32 && ch <= 126) {
+                ligne.push_back((char)ch);
+                cout << (char)ch << flush;
+            }
+        }
+        try {
+            if (!ligne.empty()) {
+                size_t pos;
+                int val = stoi(ligne, &pos);
+                if (pos == ligne.size()) return val;
+            }
+        } catch (...) {}
+        cout << "Entree invalide. Veuillez saisir un nombre valide (ou F11 / Echap / Q).\n";
+    }
+#else
+    // Version standard multiplateforme
     int valeur;
     while (true) {
         cout << message;
         if (cin >> valeur) {
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.ignore(10000, '\n');
             return valeur;
         }
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Erreur : veuillez entrer un nombre valide.\n";
+        cin.ignore(10000, '\n');
+        cout << "Entree invalide.\n";
     }
+#endif
 }
 
 void Application::afficherMenu() const {
@@ -29,6 +88,7 @@ void Application::afficherMenu() const {
     cout << "5. Consulter les details\n";
     cout << "6. Ajouter / modifier / supprimer\n";
     cout << "9. Parametres\n";
+    cout << "10. Basculer Plein Ecran / Fenetre (ou touche F11 / Q pour quitter)\n";
     cout << "0. Quitter\n";
 }
 
@@ -221,9 +281,27 @@ void Application::traiterChoix(int choix) {
         
         case 6: sousMenuGestion(); break;
         case 9: sousMenuParametres(); break;
+        case 10: {
+            basculerPleinEcranConsole();
+            break;
+        }
         case 0: cout << "Au revoir !\n"; break;
         default: cout << "Choix hors plage. Veuillez reessayer.\n";
     }
+}
+void Application::basculerPleinEcranConsole() {
+#ifdef _WIN32
+    // Simule le raccourci natif Alt+Entree du terminal Windows pour basculer fenetre / plein ecran
+    keybd_event(VK_MENU, 0x38, 0, 0);
+    keybd_event(VK_RETURN, 0x1c, 0, 0);
+    keybd_event(VK_RETURN, 0x1c, KEYEVENTF_KEYUP, 0);
+    keybd_event(VK_MENU, 0x38, KEYEVENTF_KEYUP, 0);
+    modePleinEcran = !modePleinEcran;
+    cout << "[Affichage] Basculement en mode "
+         << (modePleinEcran ? "PLEIN ECRAN" : "FENETRE") << ".\n";
+#else
+    cout << "[Limites Console] Le plein ecran est gere par le terminal systeme.\n";
+#endif
 }
 
 void Application::executer() {
