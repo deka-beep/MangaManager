@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include "Personnage.h"
 
 struct Media {
     std::string cover = "";
@@ -10,10 +11,6 @@ struct Media {
     std::string audio = "";
     bool audioEnabled = true;
     int audioVolume = 70;
-};
-struct Personnage {
-    std::string nom = "";
-    std::string role = "";
 };
 
 class Manga {
@@ -52,6 +49,7 @@ public:
     std::string getStatut() const;
     std::vector<std::string> getGenres() const;
     Media getMedia() const;
+    const std::vector<Personnage>& getPersonnages() const;
 
     void afficherInformations() const;
     void afficherFicheComplete() const;

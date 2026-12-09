@@ -25,6 +25,7 @@ double Manga::getScore() const { return score; }
 string Manga::getStatut() const { return statut; }
 vector<string> Manga::getGenres() const { return genres; }
 Media Manga::getMedia() const { return media; }
+const vector<Personnage>& Manga::getPersonnages() const { return personnages; }
 
 void Manga::afficherInformations() const {
     cout << "ID: " << id
@@ -75,7 +76,7 @@ void Manga::afficherFicheComplete() const {
         cout << "  Aucun personnage enregistre.\n";
     } else {
         for (const auto& p : personnages) {
-            cout << "  - " << p.nom << " (" << p.role << ")\n";
+            p.afficherFiche();
         }
     }
     cout << "=================================================\n";

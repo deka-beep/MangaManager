@@ -22,10 +22,27 @@
         }
       },
       "characters": [
-        {"name": "Guts", "role": "Protagoniste"},
-        {"name": "Griffith", "role": "Antagoniste"},
-        {"name": "Casca", "role": "Protagoniste"}
-      ]
+     {
+       "id": 1,
+       "name": "Guts",
+       "age": 24,
+       "height": 204,
+       "role": "Protagoniste",
+       "description": "Guerrier solitaire maniant une epee colossale, marque du sceau du sacrifice.",
+       "abilities": ["Epee Dragonslayer", "Bras mecanique canon", "Armure du Berserker"],
+       "image": "assets/images/guts.jpg"
+     },
+     {
+       "id": 2,
+       "name": "Griffith",
+       "age": null,
+       "height": null,
+       "role": "Antagoniste",
+       "description": "Ancien chef charismatique de la Troupe du Faucon.",
+       "abilities": ["Escrime", "Strategie militaire"],
+       "image": "assets/images/griffith.jpg"
+     }
+   ]
     },
     {"mal_id": 1706, "title": "JoJo Part 7: Steel Ball Run", "chapters": 96, "score": 9.32},
     {"mal_id": 656, "title": "Vagabond", "chapters": 327, "score": 9.26},

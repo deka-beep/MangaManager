@@ -28,6 +28,7 @@ class Bibliotheque{
     void ouvrirCouverture(int id) const;
     void ouvrirBandeAnnonce(int id) const;
     const Manga* trouverMangaParId(int id) const;
+    void rechercherPersonnageGlobal(const std::string& motCle) const;
 
 
 };

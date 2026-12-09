@@ -137,16 +137,39 @@ void Bibliotheque::chargerJSON(string nomFichier) {
 
             // Tableau d'objets "characters"
             vector<Personnage> persos;
-            if (item.contains("characters") && item["characters"].is_array()) {
-                for (const auto& c : item["characters"]) {
-                    if (c.is_object()) {
-                        Personnage p;
-                        p.nom = (c.contains("name") && c["name"].is_string()) ? c["name"].get<string>() : "Inconnu";
-                        p.role = (c.contains("role") && c["role"].is_string()) ? c["role"].get<string>() : "Secondaire";
-                        persos.push_back(p);
-                    }
-                }
-            }
+         if (item.contains("characters") && item["characters"].is_array()) {
+             int autoId = 1;
+             for (const auto& c : item["characters"]) {
+                 if (c.is_object()) {
+                     int cId = (c.contains("id") && c["id"].is_number_integer()) ? c["id"].get<int>() : autoId;
+                     string cNom = (c.contains("name") && c["name"].is_string()) ? c["name"].get<string>() : "Inconnu";
+
+                     optional<int> cAge = nullopt;
+                     if (c.contains("age") && c["age"].is_number_integer()) {
+                         cAge = c["age"].get<int>();
+                     }
+
+                     optional<double> cTaille = nullopt;
+                     if (c.contains("height") && c["height"].is_number()) {
+                         cTaille = c["height"].get<double>();
+                     }
+
+                     string cRole = (c.contains("role") && c["role"].is_string()) ? c["role"].get<string>() : "Non renseigne";
+                     string cDesc = (c.contains("description") && c["description"].is_string()) ? c["description"].get<string>() : "Aucune description disponible.";
+
+                     vector<string> cCap;
+                     if (c.contains("abilities") && c["abilities"].is_array()) {
+                         for (const auto& ab : c["abilities"]) {
+                             if (ab.is_string()) cCap.push_back(ab.get<string>());
+                         }
+                     }
+
+                     string cImg = (c.contains("image") && c["image"].is_string()) ? c["image"].get<string>() : "";
+                     persos.push_back(Personnage(cId, cNom, cAge, cTaille, cRole, cDesc, cCap, cImg));
+                     autoId++;
+                 }
+             }
+         }
 
             liste.push_back(Manga(id, titre, chapitres, score, titreOriginal, titresAlt,
                                   auteur, datePub, statut, synopsis, genres, media, persos));
@@ -361,4 +384,25 @@ const Manga* Bibliotheque::trouverMangaParId(int id) const {
         return &(*it);
     }
     return nullptr;
+}
+void Bibliotheque::rechercherPersonnageGlobal(const string& motCle) const {
+    string recherche = motCle;
+    transform(recherche.begin(), recherche.end(), recherche.begin(), ::tolower);
+
+    bool trouve = false;
+    cout << "\n--- Recherche de personnage : \"" << motCle << "\" ---\n";
+    for (const auto& m : liste) {
+        for (const auto& p : m.getPersonnages()) {
+            string nomMin = p.getNom();
+            transform(nomMin.begin(), nomMin.end(), nomMin.begin(), ::tolower);
+            if (nomMin.find(recherche) != string::npos) {
+                cout << "Manga : " << m.getTitre() << " (ID Manga: " << m.getId() << ")";
+                p.afficherFiche();
+                trouve = true;
+            }
+        }
+    }
+    if (!trouve) {
+        cout << "Aucun personnage correspondant trouve dans la bibliotheque.\n";
+    }
 }
