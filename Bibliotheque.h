@@ -35,6 +35,7 @@ class Bibliotheque{
     bool ajouterPersonnageAuManga(int idManga, const Personnage& p);
     bool modifierPersonnageDuManga(int idManga, int idPerso, const std::string& nouveauRole, std::optional<int> nouvelAge);
     bool supprimerPersonnageDuManga(int idManga, int idPerso);
+    const std::vector<Manga>& getListe() const { return liste; }
 
 
 };
