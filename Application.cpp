@@ -1,14 +1,18 @@
 #include "Application.h"
 #include <iostream>
+#include <string>
+#include <fstream>
 #include <limits>
+#include <nlohmann/json.hpp>
+
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <conio.h>
 #endif
 
+using json = nlohmann::json;
 using namespace std;
-
 int Application::lireEntier(const string& message) {
 #ifdef _WIN32
     while (true) {
@@ -77,19 +81,14 @@ int Application::lireEntier(const string& message) {
 #endif
 }
 
-void Application::afficherMenu() const {
-    cout << "\n========================================\n";
-    cout << " MANGA MANAGER\n";
-    cout << "========================================\n";
-    cout << "1. Afficher tous les mangas\n";
-    cout << "2. Rechercher un manga\n";
-    cout << "3. Top 5\n";
-    cout << "4. Trier les mangas\n";
-    cout << "5. Consulter les details\n";
-    cout << "6. Ajouter / modifier / supprimer\n";
-    cout << "9. Parametres\n";
-    cout << "10. Basculer Plein Ecran / Fenetre (ou touche F11 / Q pour quitter)\n";
-    cout << "0. Quitter\n";
+void Application::afficherMenu() {
+    if (positionMenu == PositionMenu::HAUT) {
+        afficherBarreNavigation();
+        cout << "\n--- ZONE PRINCIPALE DE CONTENU ---\n";
+    } else if (positionMenu == PositionMenu::GAUCHE || positionMenu == PositionMenu::DROITE) {
+        afficherMenuVertical();
+        cout << "\n--- ZONE PRINCIPALE DE CONTENU ---\n";
+    }
 }
 
 void Application::sousMenuRecherche() {
@@ -305,11 +304,119 @@ void Application::basculerPleinEcranConsole() {
 }
 
 void Application::executer() {
+    chargerConfig();
     biblio.chargerJSON(fichierActuel);
     int choix;
     do {
-        afficherMenu();
+        effacerEcran();
+        if (positionMenu != PositionMenu::BAS) {
+            afficherMenu();
+        } else {
+            cout << "--- ZONE PRINCIPALE DE CONTENU ---\n";
+        }
+
+        cout << "(Pret - Saisissez une option pour afficher le contenu ici)\n";
+        if (positionMenu == PositionMenu::BAS) {
+            cout << "\n";
+            afficherBarreNavigation();
+        }
+
         choix = lireEntier("Votre choix : ");
+        effacerEcran();
+        if (positionMenu != PositionMenu::BAS) {
+            afficherMenu();
+        }
         traiterChoix(choix);
+
+        if (positionMenu == PositionMenu::BAS && choix != 0) {
+            cout << "\n";
+            afficherBarreNavigation();
+        }
+        if (choix != 0) {
+            cout << "\nAppuyez sur Entree pour revenir a l'accueil...";
+            cin.get();
+        }
     } while (choix != 0);
+}
+
+void Application::effacerEcran() {
+#ifdef _WIN32
+    system("cls");
+#else
+    cout << "\033[2J\033[1;1H";
+#endif
+}
+
+void Application::chargerConfig() {
+    ifstream f("config.json");
+    if (!f.is_open()) return;
+    try {
+        json j;
+        f >> j;
+        if (j.contains("position_menu") && j["position_menu"].is_string()) {
+            string pos = j["position_menu"].get<string>();
+            if (pos == "HAUT") positionMenu = PositionMenu::HAUT;
+            else if (pos == "BAS") positionMenu = PositionMenu::BAS;
+            else if (pos == "GAUCHE") positionMenu = PositionMenu::GAUCHE;
+            else if (pos == "DROITE") positionMenu = PositionMenu::DROITE;
+        }
+    } catch (...) {}
+}
+
+void Application::sauvegarderConfig() const {
+    ofstream f("config.json");
+    if (!f.is_open()) return;
+    string pos = "HAUT";
+    if (positionMenu == PositionMenu::BAS) pos = "BAS";
+    else if (positionMenu == PositionMenu::GAUCHE) pos = "GAUCHE";
+    else if (positionMenu == PositionMenu::DROITE) pos = "DROITE";
+
+    json j = {{"position_menu", pos}};
+    f << j.dump(4);
+}
+
+void Application::changerDispositionMenu() {
+    cout << "\n--- Choisir la disposition du menu (Etape 11) ---\n";
+    cout << "1. Menu Horizontal en HAUT\n";
+    cout << "2. Menu Horizontal en BAS\n";
+    cout << "3. Menu Vertical a GAUCHE\n";
+    cout << "4. Menu Vertical a DROITE\n";
+    int c = lireEntier("Votre choix : ");
+    if (c == 1) positionMenu = PositionMenu::HAUT;
+    else if (c == 2) positionMenu = PositionMenu::BAS;
+    else if (c == 3) positionMenu = PositionMenu::GAUCHE;
+    else if (c == 4) positionMenu = PositionMenu::DROITE;
+    else {
+        cout << "Choix invalide.\n";
+        return;
+    }
+    sauvegarderConfig();
+    cout << "[Config] Disposition memorisee dans config.json !\n";
+}
+
+void Application::afficherBarreNavigation() const {
+    cout << "=====================================================================================\n";
+    cout << " MENU : [1] CATALOGUE | [2] AJOUT | [3] RECHERCHE | [4] TRI | [5] DETAILS | [6] MODIF\n";
+    cout << "        [7] SUPPR     | [8] PERSO | [9] PARAM     | [10] PLEIN ECRAN | [11] DISPOSITION | [0] QUITTER\n";
+    cout << "=====================================================================================\n";
+}
+
+void Application::afficherMenuVertical() const {
+    string alignement = (positionMenu == PositionMenu::DROITE) ? "\t\t\t\t\t" : "";
+    cout << alignement << "+----------------------------+\n";
+    cout << alignement << "|      MANGA MANAGER         |\n";
+    cout << alignement << "+----------------------------+\n";
+    cout << alignement << "| 1. Catalogue complet       |\n";
+    cout << alignement << "| 2. Ajouter un manga        |\n";
+    cout << alignement << "| 3. Rechercher un manga     |\n";
+    cout << alignement << "| 4. Trier les mangas        |\n";
+    cout << alignement << "| 5. Details & Multimedia    |\n";
+    cout << alignement << "| 6. Modifier un manga       |\n";
+    cout << alignement << "| 7. Supprimer un manga      |\n";
+    cout << alignement << "| 8. Rechercher personnage   |\n";
+    cout << alignement << "| 9. Parametres JSON         |\n";
+    cout << alignement << "| 10. Plein ecran (F11)      |\n";
+    cout << alignement << "| 11. Disposition menu       |\n";
+    cout << alignement << "| 0. Quitter (ou touche Q)   |\n";
+    cout << alignement << "+----------------------------+\n";
 }
