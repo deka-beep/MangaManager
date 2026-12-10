@@ -1,5 +1,6 @@
 #include "Manga.h"
 #include <iostream>
+#include<algorithm>
 
 using namespace std;
 
@@ -80,4 +81,35 @@ void Manga::afficherFicheComplete() const {
         }
     }
     cout << "=================================================\n";
+}
+
+void Manga::setTitre(const string& t) { titre = t; }
+void Manga::setChapitres(int c) { chapitres = c; }
+void Manga::setScore(double s) { score = s; }
+void Manga::setStatut(const string& st) { statut = st; }
+
+void Manga::ajouterPersonnage(const Personnage& p) {
+    personnages.push_back(p);
+}
+
+bool Manga::modifierPersonnage(int idPerso, const string& nouveauRole, optional<int> nouvelAge) {
+    for (auto& p : personnages) {
+        if (p.getId() == idPerso) {
+            p = Personnage(p.getId(), p.getNom(), nouvelAge, p.getTaille(),
+                           nouveauRole, p.getDescription(), p.getCapacites(), p.getImage());
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Manga::supprimerPersonnage(int idPerso) {
+    auto it = remove_if(personnages.begin(), personnages.end(), [idPerso](const Personnage& p) {
+        return p.getId() == idPerso;
+    });
+    if (it != personnages.end()) {
+        personnages.erase(it, personnages.end());
+        return true;
+    }
+    return false;
 }

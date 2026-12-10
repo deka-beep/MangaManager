@@ -52,6 +52,13 @@ public:
     const std::vector<Personnage>& getPersonnages() const;
 
     void afficherInformations() const;
+    void setTitre(const std::string& t);
+    void setChapitres(int c);
+    void setScore(double s);
+    void setStatut(const std::string& st);
+    void ajouterPersonnage(const Personnage& p);
+    bool modifierPersonnage(int idPerso, const std::string& nouveauRole, std::optional<int> nouvelAge);
+    bool supprimerPersonnage(int idPerso);
     void afficherFicheComplete() const;
 };
 

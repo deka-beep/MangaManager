@@ -406,3 +406,146 @@ void Bibliotheque::rechercherPersonnageGlobal(const string& motCle) const {
         cout << "Aucun personnage correspondant trouve dans la bibliotheque.\n";
     }
 }
+
+// --- 6. CRUD Complet et Sauvegarde JSON Securisee (Etape 12) ---
+bool Bibliotheque::sauvegarderJSONSecurise(const string& nomFichier) const {
+    namespace fs = std::filesystem;
+    string fichierTemp = nomFichier + ".tmp";
+
+    try {
+        json j = json::array();
+        for (const auto& m : liste) {
+            json jPersos = json::array();
+            for (const auto& p : m.getPersonnages()) {
+                json jp = {
+                    {"id", p.getId()},
+                    {"name", p.getNom()},
+                    {"role", p.getRole()},
+                    {"description", p.getDescription()},
+                    {"abilities", p.getCapacites()},
+                    {"image", p.getImage()}
+                };
+                jp["age"] = p.getAge().has_value() ? json(p.getAge().value()) : json(nullptr);
+                jp["height"] = p.getTaille().has_value() ? json(p.getTaille().value()) : json(nullptr);
+                jPersos.push_back(jp);
+            }
+
+            json jm = {
+                {"mal_id", m.getId()},
+                {"title", m.getTitre()},
+                {"chapters", m.getChapitres() == 0 ? json(nullptr) : json(m.getChapitres())},
+                {"score", m.getScore()},
+                {"status", m.getStatut()},
+                {"genres", m.getGenres()},
+                {"media", {
+                    {"cover", m.getMedia().cover},
+                    {"trailer", m.getMedia().trailer},
+                    {"audio", {
+                        {"file", m.getMedia().audio},
+                        {"enabled", m.getMedia().audioEnabled},
+                        {"volume", m.getMedia().audioVolume}
+                    }}
+                }},
+                {"characters", jPersos}
+            };
+            j.push_back(jm);
+        }
+
+        // 1. Ecriture dans le fichier temporaire
+        ofstream out(fichierTemp);
+        if (!out.is_open()) {
+            cout << "[Erreur] Impossible d'ouvrir le fichier temporaire (permission refusee ?).\n";
+            return false;
+        }
+        out << j.dump(4);
+        out.flush();
+        if (!out.good()) {
+            cout << "[Erreur] Echec d'ecriture disque (disque plein ?). Sauvegarde precedente preservee.\n";
+            out.close();
+            fs::remove(fichierTemp);
+            return false;
+        }
+        out.close();
+
+        // 2. Verification de validite du fichier temporaire avant remplacement
+        ifstream verif(fichierTemp);
+        json jTest;
+        verif >> jTest;
+        verif.close();
+
+        // 3. Remplacement atomique du fichier cible
+        if (fs::exists(nomFichier)) {
+            fs::remove(nomFichier);
+        }
+        fs::rename(fichierTemp, nomFichier);
+        cout << "[Sauvegarde] Donnees enregistrees avec succes dans " << nomFichier << ".\n";
+        return true;
+
+    } catch (const exception& e) {
+        cout << "[Erreur critique sauvegarde] " << e.what() << " -> Ancienne sauvegarde intacte.\n";
+        if (fs::exists(fichierTemp)) fs::remove(fichierTemp);
+        return false;
+    }
+}
+
+bool Bibliotheque::modifierManga(int id, const string& nouveauTitre, int nouveauxChapitres, double nouveauScore, const string& nouveauStatut) {
+    for (auto& m : liste) {
+        if (m.getId() == id) {
+            if (!nouveauTitre.empty()) m.setTitre(nouveauTitre);
+            if (nouveauxChapitres >= 0) m.setChapitres(nouveauxChapitres);
+            if (nouveauScore >= 0.0 && nouveauScore <= 10.0) m.setScore(nouveauScore);
+            if (!nouveauStatut.empty()) m.setStatut(nouveauStatut);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Bibliotheque::supprimerMangaAvecConfirmation(int id, bool confirme) {
+    if (!confirme) {
+        cout << "[Annule] Suppression annulee par l'utilisateur.\n";
+        return false;
+    }
+    auto it = remove_if(liste.begin(), liste.end(), [id](const Manga& m) {
+        return m.getId() == id;
+    });
+    if (it != liste.end()) {
+        liste.erase(it, liste.end());
+        return true;
+    }
+    return false;
+}
+
+bool Bibliotheque::ajouterPersonnageAuManga(int idManga, const Personnage& p) {
+    for (auto& m : liste) {
+        if (m.getId() == idManga) {
+            for (const auto& existant : m.getPersonnages()) {
+                if (existant.getId() == p.getId()) {
+                    cout << "[Erreur] Un personnage avec l'ID " << p.getId() << " existe deja dans ce manga.\n";
+                    return false;
+                }
+            }
+            m.ajouterPersonnage(p);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Bibliotheque::modifierPersonnageDuManga(int idManga, int idPerso, const string& nouveauRole, optional<int> nouvelAge) {
+    for (auto& m : liste) {
+        if (m.getId() == idManga) {
+            return m.modifierPersonnage(idPerso, nouveauRole, nouvelAge);
+        }
+    }
+    return false;
+}
+
+bool Bibliotheque::supprimerPersonnageDuManga(int idManga, int idPerso) {
+    for (auto& m : liste) {
+        if (m.getId() == idManga) {
+            return m.supprimerPersonnage(idPerso);
+        }
+    }
+    return false;
+}

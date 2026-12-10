@@ -251,7 +251,23 @@ void Application::sousMenuAudio(int idManga) {
 void Application::traiterChoix(int choix) {
     switch (choix) {
         case 1: biblio.afficheTous(); break;
-        case 2: sousMenuRecherche(); break;
+        case 2: {
+            int id = lireEntier("ID du nouveau manga : ");
+            string titre, statut;
+            cout << "Titre : ";
+            getline(cin, titre);
+            int chapitres = lireEntier("Nombre de chapitres (0 si inconnu) : ");
+            double score;
+            cout << "Score (0 a 10) : ";
+            cin >> score;
+            cin.ignore(10000, '\n');
+            cout << "Statut (En cours / Termine) : ";
+            getline(cin, statut);
+
+            biblio.ajouterManga(Manga(id, titre, chapitres, score, "", {}, "Inconnu", "Inconnue", statut));
+            biblio.sauvegarderJSONSecurise(fichierActuel);
+            break;
+        }
         case 3: biblio.afficherTop5(); break;
         case 4: sousMenuTri(); break;
         case 5: {
@@ -278,7 +294,90 @@ void Application::traiterChoix(int choix) {
             break;
         }
         
-        case 6: sousMenuGestion(); break;
+        case 6: {
+            int id = lireEntier("ID du manga a modifier : ");
+            string titre, statut;
+            cout << "Nouveau titre (laisser vide pour conserver) : ";
+            getline(cin, titre);
+            int chapitres = lireEntier("Nouveaux chapitres (-1 pour conserver) : ");
+            double score;
+            cout << "Nouveau score (-1 pour conserver) : ";
+            cin >> score;
+            cin.ignore(10000, '\n');
+            cout << "Nouveau statut (laisser vide pour conserver) : ";
+            getline(cin, statut);
+
+            if (biblio.modifierManga(id, titre, chapitres, score, statut)) {
+                cout << "Manga modifie avec succes.\n";
+                biblio.sauvegarderJSONSecurise(fichierActuel);
+            } else {
+                cout << "Aucun manga trouve avec cet ID.\n";
+            }
+            break;
+        }
+        case 7: {
+            int id = lireEntier("ID du manga a supprimer : ");
+            cout << "Confirmer la suppression definitive ? (o/n) : ";
+            char rep;
+            cin >> rep;
+            cin.ignore(10000, '\n');
+            if (biblio.supprimerMangaAvecConfirmation(id, rep == 'o' || rep == 'O')) {
+                cout << "Manga supprime.\n";
+                biblio.sauvegarderJSONSecurise(fichierActuel);
+            }
+            break;
+        }
+        case 8: {
+            cout << "\n--- Gestion des Personnages (Etape 12) ---\n";
+            cout << "1. Rechercher un personnage\n";
+            cout << "2. Ajouter un personnage a un manga\n";
+            cout << "3. Modifier un personnage\n";
+            cout << "4. Supprimer un personnage\n";
+            int sub = lireEntier("Votre choix : ");
+            if (sub == 1) {
+                string nomPerso;
+                cout << "Nom du personnage : ";
+                getline(cin, nomPerso);
+                biblio.rechercherPersonnageGlobal(nomPerso);
+            } else if (sub == 2) {
+                int idM = lireEntier("ID du manga : ");
+                int idP = lireEntier("ID du personnage : ");
+                string nom, role, desc;
+                cout << "Nom : "; getline(cin, nom);
+                cout << "Role : "; getline(cin, role);
+                cout << "Description : "; getline(cin, desc);
+                int ageVal = lireEntier("Age (-1 si inconnu) : ");
+                optional<int> ageOpt = (ageVal >= 0) ? optional<int>(ageVal) : nullopt;
+
+                if (biblio.ajouterPersonnageAuManga(idM, Personnage(idP, nom, ageOpt, nullopt, role, desc, {}, ""))) {
+                    cout << "Personnage ajoute.\n";
+                    biblio.sauvegarderJSONSecurise(fichierActuel);
+                }
+            } else if (sub == 3) {
+                int idM = lireEntier("ID du manga : ");
+                int idP = lireEntier("ID du personnage : ");
+                string role;
+                cout << "Nouveau role : "; getline(cin, role);
+                int ageVal = lireEntier("Nouvel age (-1 si inconnu) : ");
+                optional<int> ageOpt = (ageVal >= 0) ? optional<int>(ageVal) : nullopt;
+                if (biblio.modifierPersonnageDuManga(idM, idP, role, ageOpt)) {
+                    cout << "Personnage modifie.\n";
+                    biblio.sauvegarderJSONSecurise(fichierActuel);
+                } else {
+                    cout << "Manga ou personnage introuvable.\n";
+                }
+            } else if (sub == 4) {
+                int idM = lireEntier("ID du manga : ");
+                int idP = lireEntier("ID du personnage a supprimer : ");
+                if (biblio.supprimerPersonnageDuManga(idM, idP)) {
+                    cout << "Personnage supprime.\n";
+                    biblio.sauvegarderJSONSecurise(fichierActuel);
+                } else {
+                    cout << "Manga ou personnage introuvable.\n";
+                }
+            }
+            break;
+        }
         case 9: sousMenuParametres(); break;
         case 10: {
             basculerPleinEcranConsole();

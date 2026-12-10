@@ -29,6 +29,12 @@ class Bibliotheque{
     void ouvrirBandeAnnonce(int id) const;
     const Manga* trouverMangaParId(int id) const;
     void rechercherPersonnageGlobal(const std::string& motCle) const;
+    bool sauvegarderJSONSecurise(const std::string& nomFichier) const;
+    bool modifierManga(int id, const std::string& nouveauTitre, int nouveauxChapitres, double nouveauScore, const std::string& nouveauStatut);
+    bool supprimerMangaAvecConfirmation(int id, bool confirme);
+    bool ajouterPersonnageAuManga(int idManga, const Personnage& p);
+    bool modifierPersonnageDuManga(int idManga, int idPerso, const std::string& nouveauRole, std::optional<int> nouvelAge);
+    bool supprimerPersonnageDuManga(int idManga, int idPerso);
 
 
 };

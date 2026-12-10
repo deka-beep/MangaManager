@@ -1,147 +1,1852 @@
-{
-  "data": [
+[
     {
-      "mal_id": 2,
-      "title": "Berserk",
-      "original_title": "ベルセルク",
-      "alternative_titles": ["Berserk: The Prototype"],
-      "chapters": null,
-      "score": 9.47,
-      "author": "Kentaro Miura",
-      "date": "1989-08-25",
-      "status": "Publishing",
-      "synopsis": "Guts, un guerrier solitaire marque du sceau du sacrifice, lutte pour survivre dans un monde medieval sombre.",
-      "genres": ["Dark Fantasy", "Action", "Drame"],
-      "media": {
-        "cover": "assets/images/berserk.jpg",
-        "trailer": "assets/videos/berserk.mp4",
-        "audio": {
-          "file": "assets/audio/berserk.wav",
-          "enabled": true,
-          "volume": 70
-        }
-      },
-      "characters": [
-     {
-       "id": 1,
-       "name": "Guts",
-       "age": 24,
-       "height": 204,
-       "role": "Protagoniste",
-       "description": "Guerrier solitaire maniant une epee colossale, marque du sceau du sacrifice.",
-       "abilities": ["Epee Dragonslayer", "Bras mecanique canon", "Armure du Berserker"],
-       "image": "assets/images/guts.jpg"
-     },
-     {
-       "id": 2,
-       "name": "Griffith",
-       "age": null,
-       "height": null,
-       "role": "Antagoniste",
-       "description": "Ancien chef charismatique de la Troupe du Faucon.",
-       "abilities": ["Escrime", "Strategie militaire"],
-       "image": "assets/images/griffith.jpg"
-     }
-   ]
+        "chapters": null,
+        "characters": [
+            {
+                "abilities": [
+                    "Epee Dragonslayer",
+                    "Bras mecanique canon",
+                    "Armure du Berserker"
+                ],
+                "age": 24,
+                "description": "Guerrier solitaire maniant une epee colossale, marque du sceau du sacrifice.",
+                "height": 204.0,
+                "id": 1,
+                "image": "assets/images/guts.jpg",
+                "name": "Guts",
+                "role": "Protagoniste"
+            },
+            {
+                "abilities": [
+                    "Escrime",
+                    "Strategie militaire"
+                ],
+                "age": null,
+                "description": "Ancien chef charismatique de la Troupe du Faucon.",
+                "height": null,
+                "id": 2,
+                "image": "assets/images/griffith.jpg",
+                "name": "Griffith",
+                "role": "Antagoniste"
+            }
+        ],
+        "genres": [
+            "Dark Fantasy",
+            "Action",
+            "Drame"
+        ],
+        "mal_id": 2,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "assets/audio/berserk.wav",
+                "volume": 70
+            },
+            "cover": "assets/images/berserk.jpg",
+            "trailer": "assets/videos/berserk.mp4"
+        },
+        "score": 9.47,
+        "status": "Publishing",
+        "title": "Berserk"
     },
-    {"mal_id": 1706, "title": "JoJo Part 7: Steel Ball Run", "chapters": 96, "score": 9.32},
-    {"mal_id": 656, "title": "Vagabond", "chapters": 327, "score": 9.26},
-    {"mal_id": 13, "title": "One Piece", "chapters": null, "score": 9.22},
-    {"mal_id": 1, "title": "Monster", "chapters": 162, "score": 9.15},
-    {"mal_id": 51, "title": "Slam Dunk", "chapters": 276, "score": 9.08},
-    {"mal_id": 642, "title": "Vinland Saga", "chapters": null, "score": 9.06},
-    {"mal_id": 25, "title": "Fullmetal Alchemist", "chapters": 116, "score": 9.03},
-    {"mal_id": 4632, "title": "Oyasumi Punpun", "chapters": 147, "score": 9.01},
-    {"mal_id": 70345, "title": "Grand Blue", "chapters": null, "score": 9.03},
-    {"mal_id": 16765, "title": "Kingdom", "chapters": null, "score": 9.00},
-    {"mal_id": 3, "title": "20th Century Boys", "chapters": 249, "score": 8.95},
-    {"mal_id": 336, "title": "GTO: Great Teacher Onizuka", "chapters": 208, "score": 8.88},
-    {"mal_id": 657, "title": "Real", "chapters": null, "score": 8.96},
-    {"mal_id": 1224, "title": "3-gatsu no Lion", "chapters": null, "score": 8.92},
-    {"mal_id": 104, "title": "Yotsuba to!", "chapters": null, "score": 8.89},
-    {"mal_id": 1474, "title": "Ashita no Joe", "chapters": 171, "score": 8.94},
-    {"mal_id": 44489, "title": "Houseki no Kuni", "chapters": 108, "score": 8.96},
-    {"mal_id": 119161, "title": "Kaoru Hana wa Rin to Saku", "chapters": null, "score": 8.88},
-    {"mal_id": 113138, "title": "Jujutsu Kaisen", "chapters": 271, "score": 8.52},
-    {"mal_id": 116778, "title": "Chainsaw Man", "chapters": null, "score": 8.71},
-    {"mal_id": 126287, "title": "Sousou no Frieren", "chapters": null, "score": 8.84},
-    {"mal_id": 90125, "title": "Kaguya-sama: Love is War", "chapters": 281, "score": 8.91},
-    {"mal_id": 23390, "title": "Shingeki no Kyojin", "chapters": 139, "score": 8.55},
-    {"mal_id": 21, "title": "Death Note", "chapters": 108, "score": 8.69},
-    {"mal_id": 26, "title": "Hunter x Hunter", "chapters": null, "score": 8.75},
-    {"mal_id": 44347, "title": "One Punch-Man", "chapters": null, "score": 8.74},
-    {"mal_id": 33327, "title": "Tokyo Ghoul", "chapters": 144, "score": 8.54},
-    {"mal_id": 35243, "title": "Haikyuu!!", "chapters": 402, "score": 8.86},
-    {"mal_id": 11, "title": "Naruto", "chapters": 700, "score": 8.08},
-    {"mal_id": 12, "title": "Bleach", "chapters": 705, "score": 7.93},
-    {"mal_id": 42, "title": "Dragon Ball", "chapters": 520, "score": 8.42},
-    {"mal_id": 75989, "title": "Boku no Hero Academia", "chapters": 431, "score": 7.96},
-    {"mal_id": 96792, "title": "Kimetsu no Yaiba", "chapters": 207, "score": 8.21},
-    {"mal_id": 86337, "title": "Black Clover", "chapters": null, "score": 8.09},
-    {"mal_id": 100448, "title": "Tokyo Revengers", "chapters": 279, "score": 7.78},
-    {"mal_id": 100128, "title": "The Promised Neverland", "chapters": 181, "score": 8.19},
-    {"mal_id": 103897, "title": "Dr. Stone", "chapters": 232, "score": 8.27},
-    {"mal_id": 119161, "title": "Spy x Family", "chapters": null, "score": 8.54},
-    {"mal_id": 126479, "title": "Oshi no Ko", "chapters": 166, "score": 8.48},
-    {"mal_id": 135496, "title": "Dandadan", "chapters": null, "score": 8.63},
-    {"mal_id": 124719, "title": "Kaiju No. 8", "chapters": null, "score": 7.95},
-    {"mal_id": 114745, "title": "Blue Lock", "chapters": null, "score": 8.58},
-    {"mal_id": 121496, "title": "Solo Leveling", "chapters": 201, "score": 8.66},
-    {"mal_id": 117195, "title": "Wind Breaker", "chapters": null, "score": 8.12},
-    {"mal_id": 128595, "title": "Sakamoto Days", "chapters": null, "score": 8.51},
-    {"mal_id": 131586, "title": "Gachiakuta", "chapters": null, "score": 8.35},
-    {"mal_id": 162479, "title": "Kagurabachi", "chapters": null, "score": 8.45},
-    {"mal_id": 7, "title": "Hajime no Ippo", "chapters": null, "score": 8.76},
-    {"mal_id": 145, "title": "Beck", "chapters": 103, "score": 8.68},
-    {"mal_id": 10, "title": "Nana", "chapters": null, "score": 8.82},
-    {"mal_id": 102, "title": "Fruits Basket", "chapters": 136, "score": 8.62},
-    {"mal_id": 142, "title": "Akira", "chapters": 120, "score": 8.72},
-    {"mal_id": 401, "title": "Kiseijuu (Parasyte)", "chapters": 64, "score": 8.59},
-    {"mal_id": 481, "title": "Planetes", "chapters": 27, "score": 8.49},
-    {"mal_id": 664, "title": "Akatsuki no Yona", "chapters": null, "score": 8.83},
-    {"mal_id": 24294, "title": "Ao Haru Ride", "chapters": 53, "score": 8.16},
-    {"mal_id": 2921, "title": "Kaichou wa Maid-sama!", "chapters": 94, "score": 8.47},
-    {"mal_id": 3649, "title": "Kimi ni Todoke", "chapters": 125, "score": 8.39},
-    {"mal_id": 1303, "title": "The Climber (Kokou no Hito)", "chapters": 170, "score": 8.93},
-    {"mal_id": 9115, "title": "Ketika (Onanie Master Kurosawa)", "chapters": 31, "score": 8.57},
-    {"mal_id": 418, "title": "Mushishi", "chapters": 50, "score": 8.79},
-    {"mal_id": 4, "title": "Yokohama Kaidashi Kikou", "chapters": 142, "score": 8.74},
-    {"mal_id": 60, "title": "Claymore", "chapters": 159, "score": 8.38},
-    {"mal_id": 14893, "title": "Monogatari Series: First Season", "chapters": null, "score": 8.85},
-    {"mal_id": 28, "title": "Gintama", "chapters": 709, "score": 8.65},
-    {"mal_id": 44, "title": "Rurouni Kenshin", "chapters": 259, "score": 8.31},
-    {"mal_id": 53, "title": "Yu Yu Hakusho", "chapters": 175, "score": 8.36},
-    {"mal_id": 988, "title": "Inuyasha", "chapters": 558, "score": 8.04},
-    {"mal_id": 74, "title": "Fairy Tail", "chapters": 545, "score": 7.57},
-    {"mal_id": 442, "title": "Gantz", "chapters": 383, "score": 8.14},
-    {"mal_id": 6444, "title": "Bakuman.", "chapters": 176, "score": 8.53},
-    {"mal_id": 11592, "title": "Noragami", "chapters": 109, "score": 8.33},
-    {"mal_id": 55215, "title": "ReLIFE", "chapters": 238, "score": 8.61},
-    {"mal_id": 56805, "title": "Koe no Katachi", "chapters": 64, "score": 8.86},
-    {"mal_id": 98720, "title": "Jumyou wo Kaitotte Moratta", "chapters": 18, "score": 8.78},
-    {"mal_id": 78523, "title": "Dungeon Meshi", "chapters": 97, "score": 8.89},
-    {"mal_id": 85135, "title": "Made in Abyss", "chapters": null, "score": 8.77},
-    {"mal_id": 91941, "title": "Tongari Boushi no Atelier", "chapters": null, "score": 8.76},
-    {"mal_id": 104565, "title": "Beastars", "chapters": 196, "score": 8.32},
-    {"mal_id": 99007, "title": "Golden Kamuy", "chapters": 314, "score": 8.81},
-    {"mal_id": 114793, "title": "Blue Period", "chapters": null, "score": 8.48},
-    {"mal_id": 107237, "title": "20th Century Boys: Uchuujin", "chapters": 16, "score": 8.20},
-    {"mal_id": 100664, "title": "Komi-san wa Comyushou desu", "chapters": null, "score": 7.98},
-    {"mal_id": 106625, "title": "Ijiranaide Nagatoro-san", "chapters": 154, "score": 7.76},
-    {"mal_id": 112268, "title": "Sono Bisque Doll wa Koi wo Suru", "chapters": null, "score": 8.25},
-    {"mal_id": 103851, "title": "Horimiya", "chapters": 142, "score": 8.44},
-    {"mal_id": 89357, "title": "Wotaku ni Koi wa Muzukashii", "chapters": 86, "score": 8.34},
-    {"mal_id": 908, "title": "Soul Eater", "chapters": 117, "score": 8.13},
-    {"mal_id": 91154, "title": "Fire Force (Enen no Shouboutai)", "chapters": 304, "score": 7.89},
-    {"mal_id": 110737, "title": "Mashle", "chapters": 162, "score": 7.85},
-    {"mal_id": 127907, "title": "Undead Unluck", "chapters": null, "score": 8.18},
-    {"mal_id": 108556, "title": "Hell's Paradise (Jigokuraku)", "chapters": 127, "score": 8.32},
-    {"mal_id": 115710, "title": "Record of Ragnarok", "chapters": null, "score": 8.22},
-    {"mal_id": 104493, "title": "Kengan Ashura", "chapters": 237, "score": 8.37},
-    {"mal_id": 24692, "title": "Baki the Grappler", "chapters": 371, "score": 7.84},
-    {"mal_id": 1155, "title": "D.Gray-man", "chapters": null, "score": 8.28},
-    {"mal_id": 175, "title": "Katekyo Hitman Reborn!", "chapters": 409, "score": 8.24},
-    {"mal_id": 14790, "title": "Magi: The Labyrinth of Magic", "chapters": 369, "score": 8.35},
-    {"mal_id": 39883, "title": "Ansatsu Kyoushitsu", "chapters": 187, "score": 8.38}
-  ]
-}
+    {
+        "chapters": 96,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1706,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.32,
+        "status": "Inconnu",
+        "title": "JoJo Part 7: Steel Ball Run"
+    },
+    {
+        "chapters": 327,
+        "characters": [],
+        "genres": [],
+        "mal_id": 656,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.26,
+        "status": "Inconnu",
+        "title": "Vagabond"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 13,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.22,
+        "status": "Inconnu",
+        "title": "One Piece"
+    },
+    {
+        "chapters": 162,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.15,
+        "status": "Inconnu",
+        "title": "Monster"
+    },
+    {
+        "chapters": 276,
+        "characters": [],
+        "genres": [],
+        "mal_id": 51,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.08,
+        "status": "Inconnu",
+        "title": "Slam Dunk"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 642,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.06,
+        "status": "Inconnu",
+        "title": "Vinland Saga"
+    },
+    {
+        "chapters": 116,
+        "characters": [],
+        "genres": [],
+        "mal_id": 25,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.03,
+        "status": "Inconnu",
+        "title": "Fullmetal Alchemist"
+    },
+    {
+        "chapters": 147,
+        "characters": [],
+        "genres": [],
+        "mal_id": 4632,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.01,
+        "status": "Inconnu",
+        "title": "Oyasumi Punpun"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 70345,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.03,
+        "status": "Inconnu",
+        "title": "Grand Blue"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 16765,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 9.0,
+        "status": "Inconnu",
+        "title": "Kingdom"
+    },
+    {
+        "chapters": 249,
+        "characters": [],
+        "genres": [],
+        "mal_id": 3,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.95,
+        "status": "Inconnu",
+        "title": "20th Century Boys"
+    },
+    {
+        "chapters": 208,
+        "characters": [],
+        "genres": [],
+        "mal_id": 336,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.88,
+        "status": "Inconnu",
+        "title": "GTO: Great Teacher Onizuka"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 657,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.96,
+        "status": "Inconnu",
+        "title": "Real"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1224,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.92,
+        "status": "Inconnu",
+        "title": "3-gatsu no Lion"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 104,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.89,
+        "status": "Inconnu",
+        "title": "Yotsuba to!"
+    },
+    {
+        "chapters": 171,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1474,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.94,
+        "status": "Inconnu",
+        "title": "Ashita no Joe"
+    },
+    {
+        "chapters": 108,
+        "characters": [],
+        "genres": [],
+        "mal_id": 44489,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.96,
+        "status": "Inconnu",
+        "title": "Houseki no Kuni"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 119161,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.88,
+        "status": "Inconnu",
+        "title": "Kaoru Hana wa Rin to Saku"
+    },
+    {
+        "chapters": 271,
+        "characters": [],
+        "genres": [],
+        "mal_id": 113138,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.52,
+        "status": "Inconnu",
+        "title": "Jujutsu Kaisen"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 116778,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.71,
+        "status": "Inconnu",
+        "title": "Chainsaw Man"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 126287,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.84,
+        "status": "Inconnu",
+        "title": "Sousou no Frieren"
+    },
+    {
+        "chapters": 281,
+        "characters": [],
+        "genres": [],
+        "mal_id": 90125,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.91,
+        "status": "Inconnu",
+        "title": "Kaguya-sama: Love is War"
+    },
+    {
+        "chapters": 139,
+        "characters": [],
+        "genres": [],
+        "mal_id": 23390,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.55,
+        "status": "Inconnu",
+        "title": "Shingeki no Kyojin"
+    },
+    {
+        "chapters": 108,
+        "characters": [],
+        "genres": [],
+        "mal_id": 21,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.69,
+        "status": "Inconnu",
+        "title": "Death Note"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 26,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.75,
+        "status": "Inconnu",
+        "title": "Hunter x Hunter"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 44347,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.74,
+        "status": "Inconnu",
+        "title": "One Punch-Man"
+    },
+    {
+        "chapters": 144,
+        "characters": [],
+        "genres": [],
+        "mal_id": 33327,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.54,
+        "status": "Inconnu",
+        "title": "Tokyo Ghoul"
+    },
+    {
+        "chapters": 402,
+        "characters": [],
+        "genres": [],
+        "mal_id": 35243,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.86,
+        "status": "Inconnu",
+        "title": "Haikyuu!!"
+    },
+    {
+        "chapters": 700,
+        "characters": [],
+        "genres": [],
+        "mal_id": 11,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.08,
+        "status": "Inconnu",
+        "title": "Naruto"
+    },
+    {
+        "chapters": 705,
+        "characters": [],
+        "genres": [],
+        "mal_id": 12,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.93,
+        "status": "Inconnu",
+        "title": "Bleach"
+    },
+    {
+        "chapters": 520,
+        "characters": [],
+        "genres": [],
+        "mal_id": 42,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.42,
+        "status": "Inconnu",
+        "title": "Dragon Ball"
+    },
+    {
+        "chapters": 431,
+        "characters": [],
+        "genres": [],
+        "mal_id": 75989,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.96,
+        "status": "Inconnu",
+        "title": "Boku no Hero Academia"
+    },
+    {
+        "chapters": 207,
+        "characters": [],
+        "genres": [],
+        "mal_id": 96792,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.21,
+        "status": "Inconnu",
+        "title": "Kimetsu no Yaiba"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 86337,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.09,
+        "status": "Inconnu",
+        "title": "Black Clover"
+    },
+    {
+        "chapters": 279,
+        "characters": [],
+        "genres": [],
+        "mal_id": 100448,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.78,
+        "status": "Inconnu",
+        "title": "Tokyo Revengers"
+    },
+    {
+        "chapters": 181,
+        "characters": [],
+        "genres": [],
+        "mal_id": 100128,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.19,
+        "status": "Inconnu",
+        "title": "The Promised Neverland"
+    },
+    {
+        "chapters": 232,
+        "characters": [],
+        "genres": [],
+        "mal_id": 103897,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.27,
+        "status": "Inconnu",
+        "title": "Dr. Stone"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 119161,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.54,
+        "status": "Inconnu",
+        "title": "Spy x Family"
+    },
+    {
+        "chapters": 166,
+        "characters": [],
+        "genres": [],
+        "mal_id": 126479,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.48,
+        "status": "Inconnu",
+        "title": "Oshi no Ko"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 135496,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.63,
+        "status": "Inconnu",
+        "title": "Dandadan"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 124719,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.95,
+        "status": "Inconnu",
+        "title": "Kaiju No. 8"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 114745,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.58,
+        "status": "Inconnu",
+        "title": "Blue Lock"
+    },
+    {
+        "chapters": 201,
+        "characters": [],
+        "genres": [],
+        "mal_id": 121496,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.66,
+        "status": "Inconnu",
+        "title": "Solo Leveling"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 117195,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.12,
+        "status": "Inconnu",
+        "title": "Wind Breaker"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 128595,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.51,
+        "status": "Inconnu",
+        "title": "Sakamoto Days"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 131586,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.35,
+        "status": "Inconnu",
+        "title": "Gachiakuta"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 162479,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.45,
+        "status": "Inconnu",
+        "title": "Kagurabachi"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 7,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.76,
+        "status": "Inconnu",
+        "title": "Hajime no Ippo"
+    },
+    {
+        "chapters": 103,
+        "characters": [],
+        "genres": [],
+        "mal_id": 145,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.68,
+        "status": "Inconnu",
+        "title": "Beck"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 10,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.82,
+        "status": "Inconnu",
+        "title": "Nana"
+    },
+    {
+        "chapters": 136,
+        "characters": [],
+        "genres": [],
+        "mal_id": 102,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.62,
+        "status": "Inconnu",
+        "title": "Fruits Basket"
+    },
+    {
+        "chapters": 120,
+        "characters": [],
+        "genres": [],
+        "mal_id": 142,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.72,
+        "status": "Inconnu",
+        "title": "Akira"
+    },
+    {
+        "chapters": 64,
+        "characters": [],
+        "genres": [],
+        "mal_id": 401,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.59,
+        "status": "Inconnu",
+        "title": "Kiseijuu (Parasyte)"
+    },
+    {
+        "chapters": 27,
+        "characters": [],
+        "genres": [],
+        "mal_id": 481,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.49,
+        "status": "Inconnu",
+        "title": "Planetes"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 664,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.83,
+        "status": "Inconnu",
+        "title": "Akatsuki no Yona"
+    },
+    {
+        "chapters": 53,
+        "characters": [],
+        "genres": [],
+        "mal_id": 24294,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.16,
+        "status": "Inconnu",
+        "title": "Ao Haru Ride"
+    },
+    {
+        "chapters": 94,
+        "characters": [],
+        "genres": [],
+        "mal_id": 2921,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.47,
+        "status": "Inconnu",
+        "title": "Kaichou wa Maid-sama!"
+    },
+    {
+        "chapters": 125,
+        "characters": [],
+        "genres": [],
+        "mal_id": 3649,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.39,
+        "status": "Inconnu",
+        "title": "Kimi ni Todoke"
+    },
+    {
+        "chapters": 170,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1303,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.93,
+        "status": "Inconnu",
+        "title": "The Climber (Kokou no Hito)"
+    },
+    {
+        "chapters": 31,
+        "characters": [],
+        "genres": [],
+        "mal_id": 9115,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.57,
+        "status": "Inconnu",
+        "title": "Ketika (Onanie Master Kurosawa)"
+    },
+    {
+        "chapters": 50,
+        "characters": [],
+        "genres": [],
+        "mal_id": 418,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.79,
+        "status": "Inconnu",
+        "title": "Mushishi"
+    },
+    {
+        "chapters": 142,
+        "characters": [],
+        "genres": [],
+        "mal_id": 4,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.74,
+        "status": "Inconnu",
+        "title": "Yokohama Kaidashi Kikou"
+    },
+    {
+        "chapters": 159,
+        "characters": [],
+        "genres": [],
+        "mal_id": 60,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.38,
+        "status": "Inconnu",
+        "title": "Claymore"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 14893,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.85,
+        "status": "Inconnu",
+        "title": "Monogatari Series: First Season"
+    },
+    {
+        "chapters": 709,
+        "characters": [],
+        "genres": [],
+        "mal_id": 28,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.65,
+        "status": "Inconnu",
+        "title": "Gintama"
+    },
+    {
+        "chapters": 259,
+        "characters": [],
+        "genres": [],
+        "mal_id": 44,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.31,
+        "status": "Inconnu",
+        "title": "Rurouni Kenshin"
+    },
+    {
+        "chapters": 175,
+        "characters": [],
+        "genres": [],
+        "mal_id": 53,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.36,
+        "status": "Inconnu",
+        "title": "Yu Yu Hakusho"
+    },
+    {
+        "chapters": 558,
+        "characters": [],
+        "genres": [],
+        "mal_id": 988,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.04,
+        "status": "Inconnu",
+        "title": "Inuyasha"
+    },
+    {
+        "chapters": 545,
+        "characters": [],
+        "genres": [],
+        "mal_id": 74,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.57,
+        "status": "Inconnu",
+        "title": "Fairy Tail"
+    },
+    {
+        "chapters": 383,
+        "characters": [],
+        "genres": [],
+        "mal_id": 442,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.14,
+        "status": "Inconnu",
+        "title": "Gantz"
+    },
+    {
+        "chapters": 176,
+        "characters": [],
+        "genres": [],
+        "mal_id": 6444,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.53,
+        "status": "Inconnu",
+        "title": "Bakuman."
+    },
+    {
+        "chapters": 109,
+        "characters": [],
+        "genres": [],
+        "mal_id": 11592,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.33,
+        "status": "Inconnu",
+        "title": "Noragami"
+    },
+    {
+        "chapters": 238,
+        "characters": [],
+        "genres": [],
+        "mal_id": 55215,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.61,
+        "status": "Inconnu",
+        "title": "ReLIFE"
+    },
+    {
+        "chapters": 64,
+        "characters": [],
+        "genres": [],
+        "mal_id": 56805,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.86,
+        "status": "Inconnu",
+        "title": "Koe no Katachi"
+    },
+    {
+        "chapters": 18,
+        "characters": [],
+        "genres": [],
+        "mal_id": 98720,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.78,
+        "status": "Inconnu",
+        "title": "Jumyou wo Kaitotte Moratta"
+    },
+    {
+        "chapters": 97,
+        "characters": [],
+        "genres": [],
+        "mal_id": 78523,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.89,
+        "status": "Inconnu",
+        "title": "Dungeon Meshi"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 85135,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.77,
+        "status": "Inconnu",
+        "title": "Made in Abyss"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 91941,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.76,
+        "status": "Inconnu",
+        "title": "Tongari Boushi no Atelier"
+    },
+    {
+        "chapters": 196,
+        "characters": [],
+        "genres": [],
+        "mal_id": 104565,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.32,
+        "status": "Inconnu",
+        "title": "Beastars"
+    },
+    {
+        "chapters": 314,
+        "characters": [],
+        "genres": [],
+        "mal_id": 99007,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.81,
+        "status": "Inconnu",
+        "title": "Golden Kamuy"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 114793,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.48,
+        "status": "Inconnu",
+        "title": "Blue Period"
+    },
+    {
+        "chapters": 16,
+        "characters": [],
+        "genres": [],
+        "mal_id": 107237,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.2,
+        "status": "Inconnu",
+        "title": "20th Century Boys: Uchuujin"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 100664,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.98,
+        "status": "Inconnu",
+        "title": "Komi-san wa Comyushou desu"
+    },
+    {
+        "chapters": 154,
+        "characters": [],
+        "genres": [],
+        "mal_id": 106625,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.76,
+        "status": "Inconnu",
+        "title": "Ijiranaide Nagatoro-san"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 112268,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.25,
+        "status": "Inconnu",
+        "title": "Sono Bisque Doll wa Koi wo Suru"
+    },
+    {
+        "chapters": 142,
+        "characters": [],
+        "genres": [],
+        "mal_id": 103851,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.44,
+        "status": "Inconnu",
+        "title": "Horimiya"
+    },
+    {
+        "chapters": 86,
+        "characters": [],
+        "genres": [],
+        "mal_id": 89357,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.34,
+        "status": "Inconnu",
+        "title": "Wotaku ni Koi wa Muzukashii"
+    },
+    {
+        "chapters": 117,
+        "characters": [],
+        "genres": [],
+        "mal_id": 908,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.13,
+        "status": "Inconnu",
+        "title": "Soul Eater"
+    },
+    {
+        "chapters": 304,
+        "characters": [],
+        "genres": [],
+        "mal_id": 91154,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.89,
+        "status": "Inconnu",
+        "title": "Fire Force (Enen no Shouboutai)"
+    },
+    {
+        "chapters": 162,
+        "characters": [],
+        "genres": [],
+        "mal_id": 110737,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.85,
+        "status": "Inconnu",
+        "title": "Mashle"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 127907,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.18,
+        "status": "Inconnu",
+        "title": "Undead Unluck"
+    },
+    {
+        "chapters": 127,
+        "characters": [],
+        "genres": [],
+        "mal_id": 108556,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.32,
+        "status": "Inconnu",
+        "title": "Hell's Paradise (Jigokuraku)"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 115710,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.22,
+        "status": "Inconnu",
+        "title": "Record of Ragnarok"
+    },
+    {
+        "chapters": 237,
+        "characters": [],
+        "genres": [],
+        "mal_id": 104493,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.37,
+        "status": "Inconnu",
+        "title": "Kengan Ashura"
+    },
+    {
+        "chapters": 371,
+        "characters": [],
+        "genres": [],
+        "mal_id": 24692,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 7.84,
+        "status": "Inconnu",
+        "title": "Baki the Grappler"
+    },
+    {
+        "chapters": null,
+        "characters": [],
+        "genres": [],
+        "mal_id": 1155,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.28,
+        "status": "Inconnu",
+        "title": "D.Gray-man"
+    },
+    {
+        "chapters": 409,
+        "characters": [],
+        "genres": [],
+        "mal_id": 175,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.24,
+        "status": "Inconnu",
+        "title": "Katekyo Hitman Reborn!"
+    },
+    {
+        "chapters": 369,
+        "characters": [],
+        "genres": [],
+        "mal_id": 14790,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.35,
+        "status": "Inconnu",
+        "title": "Magi: The Labyrinth of Magic"
+    },
+    {
+        "chapters": 187,
+        "characters": [],
+        "genres": [],
+        "mal_id": 39883,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.38,
+        "status": "Inconnu",
+        "title": "Ansatsu Kyoushitsu"
+    },
+    {
+        "chapters": 700,
+        "characters": [],
+        "genres": [],
+        "mal_id": 6,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.1,
+        "status": "Termine",
+        "title": "Naruto"
+    }
+]
