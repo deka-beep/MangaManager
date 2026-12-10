@@ -1,3 +1,0 @@
-C:/Users/hp/Documents/c++_projects/build/CMakeFiles/MangaManager.dir
-C:/Users/hp/Documents/c++_projects/build/CMakeFiles/edit_cache.dir
-C:/Users/hp/Documents/c++_projects/build/CMakeFiles/rebuild_cache.dir
