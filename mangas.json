@@ -1,0 +1,102 @@
+[
+    {
+        "chapters": 162,
+        "characters": [
+            {
+                "abilities": [
+                    "Chirurgie"
+                ],
+                "age": 30,
+                "description": "Neurochirurgien brillant.",
+                "height": 180.0,
+                "id": 1,
+                "image": "",
+                "name": "Kenzo Tenma",
+                "role": "Protagoniste"
+            }
+        ],
+        "genres": [
+            "Drame",
+            "Mystere",
+            "Thriller"
+        ],
+        "mal_id": 1,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "assets/images/monster.jpg",
+            "trailer": ""
+        },
+        "score": 9.15,
+        "status": "Termine",
+        "title": "Monster"
+    },
+    {
+        "chapters": null,
+        "characters": [
+            {
+                "abilities": [
+                    "Epee Dragonslayer"
+                ],
+                "age": 24,
+                "description": "Guerrier solitaire.",
+                "height": 204.0,
+                "id": 1,
+                "image": "assets/images/guts.jpg",
+                "name": "Guts",
+                "role": "Protagoniste"
+            },
+            {
+                "abilities": [
+                    "Escrime"
+                ],
+                "age": null,
+                "description": "Chef de la Troupe du Faucon.",
+                "height": null,
+                "id": 2,
+                "image": "assets/images/griffith.jpg",
+                "name": "Griffith",
+                "role": "Antagoniste"
+            }
+        ],
+        "genres": [
+            "Action",
+            "Aventure",
+            "Dark Fantasy"
+        ],
+        "mal_id": 2,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "assets/audio/berserk.wav",
+                "volume": 70
+            },
+            "cover": "assets/images/berserk.jpg",
+            "trailer": "assets/videos/berserk.mp4"
+        },
+        "score": 9.47,
+        "status": "En cours",
+        "title": "Berserk"
+    },
+    {
+        "chapters": 12,
+        "characters": [],
+        "genres": [],
+        "mal_id": 102,
+        "media": {
+            "audio": {
+                "enabled": true,
+                "file": "",
+                "volume": 70
+            },
+            "cover": "",
+            "trailer": ""
+        },
+        "score": 8.5,
+        "status": "En cours",
+        "title": "Nouveau Manga"
+    }
+]
